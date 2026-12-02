@@ -82,6 +82,8 @@ td.n{font-family:var(--mono);white-space:nowrap}
 .gallery figure.wide{grid-column:span 2}
 .gallery img{width:100%;height:240px;object-fit:cover}
 .gallery figure.wide img{height:300px}
+.gallery.device{grid-template-columns:1fr 1fr;margin-top:14px}
+.gallery.device img{height:460px;object-position:center 40%}
 .gallery figcaption{padding:10px 14px;font-size:14px;color:var(--mute)}
 .gallery a{display:block}
 .code td:first-child{font-family:var(--mono);font-size:14px;white-space:nowrap}
@@ -110,6 +112,8 @@ footer a{color:#d4dce1}
  .gallery{grid-template-columns:1fr}
  .gallery figure.wide{grid-column:auto}
  .gallery img,.gallery figure.wide img{height:220px}
+ .gallery.device{grid-template-columns:1fr}
+ .gallery.device img{height:420px}
  .ev{grid-template-columns:1fr;gap:0}
  table{font-size:14px}
  .card{overflow-x:auto}
@@ -280,6 +284,12 @@ footer a{color:#d4dce1}
     <tr><td>Connectors</td><td>4-pin screw terminal per RTD, 40-pin Raspberry Pi header, 4 mm PSU sockets</td></tr>
     <tr><td>Indicators</td><td>LED for the RTD being measured</td></tr>
    </table>
+  </div>
+
+  <h3 style="margin-top:44px">The unit</h3>
+  <div class="gallery device">
+   <figure><a href="assets/logger-unit.jpg"><img src="assets/logger-unit.jpg" alt="Logger enclosure with the dummy test board on top and two MTD-TEMP sensor cables" loading="lazy"></a><figcaption>The logger in its enclosure, with the MTD-TEMP sensor cables.</figcaption></figure>
+   <figure><a href="assets/dummy-board.jpg"><img src="assets/dummy-board.jpg" alt="Perfboard labelled IAA-CSIC PLATO dummy test with two D-sub connectors, resistors and a trimmer" loading="lazy"></a><figcaption>"PLATO dummy test" board: fixed resistors and a trimmer on connectors A and B, channels 1–4.</figcaption></figure>
   </div>
  </div>
 </section>
