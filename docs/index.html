@@ -132,6 +132,7 @@ footer a{color:#d4dce1}
    <li><a href="#design">Design</a></li>
    <li><a href="#validation">Validation</a></li>
    <li><a href="#plato">PLATO</a></li>
+   <li><a href="#system">System</a></li>
    <li><a href="#history">History</a></li>
    <li><a href="#code">Code</a></li>
   </ul>
@@ -361,7 +362,53 @@ footer a{color:#d4dce1}
  </div>
 </section>
 
-<section id="history">
+<section id="system">
+ <div class="wrap">
+  <h2>System: Mosquitto, Node-RED and a kiosk dashboard</h2>
+  <p class="lead">For the PLATO MEU MTD tests the logger became a self-contained instrument. A Raspberry Pi 3 carries two stacked IAA-E-D34 boards (eight PT1000 channels), publishes every reading over MQTT, and shows the live dashboard full-screen on its own HDMI monitor as soon as it is powered, with no login and no keyboard.</p>
+
+  <div class="two">
+   <div class="card">
+    <h3>How it fits together</h3>
+    <table>
+     <tr><th>Layer</th><th>What runs</th></tr>
+     <tr><td>Acquisition</td><td>Python reads the ADS1248 converters over SPI0 (chip selects CS0 and CS1, one per board) and converts resistance to temperature.</td></tr>
+     <tr><td>Messaging</td><td><b>Mosquitto</b> broker on the Pi. Readings are published under <code>iaa/plato/mtd/&lt;unit&gt;/&lt;sensor&gt;</code>, and anonymous access is disabled.</td></tr>
+     <tr><td>Logic and UI</td><td><b>Node-RED</b> subscribes to the topics, drives the gauges and charts, starts and stops the acquisition process, and shows the system IP.</td></tr>
+     <tr><td>History</td><td>Readings are stored with their timestamp in an <b>InfluxDB</b> database, and the History tab plots the stored series.</td></tr>
+     <tr><td>Display</td><td><b>Kiosk mode</b>: Chromium opens the Node-RED dashboard full-screen under Openbox, with screen blanking disabled.</td></tr>
+    </table>
+   </div>
+   <div class="card">
+    <h3>Two ways to operate it</h3>
+    <p><b>Standalone.</b> No network needed. Connect an HDMI monitor, a USB mouse, the two sensor cables and the 5&nbsp;V supply. At power-up the dashboard opens by itself. Press START to acquire and STOP to finish.</p>
+    <p><b>Web application.</b> With the Ethernet cable connected, the Pi gets an address by DHCP and shows it on the dashboard. An operator can open the same interface from a laptop browser on the LAN.</p>
+    <p>There is no power switch. The SHUTDOWN button on the dashboard powers the system down cleanly before the supply is unplugged.</p>
+   </div>
+  </div>
+
+  <div class="gallery device" style="margin-top:28px">
+   <figure><a href="assets/ui-monitor.jpg"><img src="assets/ui-monitor.jpg" style="height:auto;max-height:520px;object-fit:contain;background:#fff" alt="MTD MONITOR dashboard with eight temperature gauges for sensors J1 to J8 and the Start, Stop and Shutdown controls" loading="lazy"></a><figcaption><b>MTD MONITOR</b> tab: one gauge per sensor, grouped by frame and chip select (FRAME2-J82-CS0 and FRAME3-J72-CS1), plus the process controls.</figcaption></figure>
+   <figure><a href="assets/ui-history.jpg"><img src="assets/ui-history.jpg" style="height:auto;max-height:520px;object-fit:contain;background:#fff" alt="History tab with one temperature chart per sensor" loading="lazy"></a><figcaption><b>History</b> tab: temperature against time for each sensor, read back from the database.</figcaption></figure>
+   <figure class="wide"><a href="assets/ui-rpi-control.jpg"><img src="assets/ui-rpi-control.jpg" style="height:auto;max-height:520px;object-fit:contain;background:#fff" alt="RPi Control tab with throttling flags, CPU temperature gauge, core voltage and core frequency" loading="lazy"></a><figcaption><b>RPi Control</b> tab: the Pi checks itself (CPU temperature, core voltage and clock, under-voltage and throttling flags).</figcaption></figure>
+  </div>
+
+  <div class="diagram">
+   <img src="assets/nodered-flow.jpg" alt="Node-RED flow editor showing the MQTT input, gauges, history charts, control buttons and Raspberry Pi status nodes" loading="lazy">
+   <p style="margin:10px 0 0;color:var(--mute);font-size:14px">The complete Node-RED flow (102 nodes): MQTT input and gauges (top left), start/stop/shutdown controls (top right), history queries and charts (centre) and the Raspberry Pi health monitor (bottom right).</p>
+  </div>
+
+  <div class="gallery" style="margin-top:28px">
+   <figure><a href="assets/kiosk-running.jpg"><img src="assets/kiosk-running.jpg" style="object-position:center 20%" alt="The logger beside its HDMI monitor showing the dashboard full-screen" loading="lazy"></a><figcaption>Kiosk mode: the dashboard fills the monitor after boot.</figcaption></figure>
+   <figure><a href="assets/case-open.jpg"><img src="assets/case-open.jpg" alt="Open enclosure with the Raspberry Pi and two stacked IAA-E-D34 boards on DIN rails" loading="lazy"></a><figcaption>Inside the enclosure: the Pi with the two stacked boards on DIN rail.</figcaption></figure>
+   <figure><a href="assets/hat-closeup.jpg"><img src="assets/hat-closeup.jpg" alt="Close-up of the IAA-E-D34 board with four screw terminals J1 to J4" loading="lazy"></a><figcaption>IAA-E-D34 board: four PT1000 terminals (J1–J4), ADC and multiplexer, 40-pin header.</figcaption></figure>
+  </div>
+
+  <p style="color:var(--mute);margin-top:22px;font-size:14.5px">Software versions on the unit: Raspbian 10 (buster), Node.js 14, Node-RED 1.3.5 with the Dashboard nodes, Mosquitto and InfluxDB 1.x.</p>
+ </div>
+</section>
+
+<section class="alt" id="history">
  <div class="wrap">
   <h2>How it evolved</h2>
   <p class="lead">The repository keeps every step, from a resistor divider on an Arduino to the final 24-bit board.</p>
@@ -376,7 +423,7 @@ footer a{color:#d4dce1}
  </div>
 </section>
 
-<section class="alt" id="code">
+<section id="code">
  <div class="wrap">
   <h2>Code and data</h2>
   <p class="lead">Everything is in the <a href="https://github.com/jmgomez-IAA/temp_rtd_monitor">temp_rtd_monitor</a> repository under GPL-3.0.</p>
